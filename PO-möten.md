@@ -4,6 +4,29 @@ En apa och en katt, vilken underbar skatt!
 # 2015-05-08
 
 # 2015-04-27
+### Completed user-stories
+![User stories](http://www8.cs.umu.se/~dv13mln/genomizer/stories-20150427.jpg)
+
+###User stories sprint 2
+Previously working user stories
+* Annotations.
+* Meta data.
+* Single upload and download.
+* Raw to profile.
+* File traceability.
+
+### Not completed – high priority
+* IP block.
+* SSL.
+* File conversion.
+* Atomic upload.
+
+### Not completed – low priority
+* User roles.
+* Stable search result sorting.
+* Logs for each experiment.
+* Improve user feedback in clients.
+* Consistent design for all clients.
 
 # 2015-04-22
 ### Plan
