@@ -1,5 +1,5 @@
 # 2015-05-11
-En apa och en katt, vilken underbar skatt!
+-
 
 # 2015-05-08
 Place: MC343
