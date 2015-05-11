@@ -2,10 +2,26 @@
 En apa och en katt, vilken underbar skatt!
 
 # 2015-05-08
+Place: MC343
+Time: 2015-05-08 13.15-14.20
+
+### Participants
+* Albin Råstander (DL)
+* Fredrik Uddgren (DL)
+* Niklas Fries (Web)
+* Mattias Scherer (App)
+* Johannes Ekman (BL)
+* Pascal Hansson (Web)
+* Oskar Ottander (Desktop)
+* Mikhail Glushenkov (Processing)
+
+### Completed user stories
+
 
 # 2015-04-27
 ### Completed user-stories
 ![User stories](http://www8.cs.umu.se/~dv13mln/genomizer/stories-20150427.jpg)
+![Annotations](http://www8.cs.umu.se/~dv13mln/genomizer/stories-20150427-fotnot.jpg)
 
 ###User stories sprint 2
 Previously working user stories
