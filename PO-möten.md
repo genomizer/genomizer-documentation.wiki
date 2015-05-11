@@ -1,2 +1,46 @@
 # 2015-05-11
 En apa och en katt, vilken underbar skatt!
+
+# 2015-04-22
+### Plan
+Diskutera backlog
+Kostnad/värde för userstories i backlog
+Frågor och funderingar att be om utvecklande av
+
+### Anledning
+Möte med beställarna måndag.
+Sprint 2 planning 27/04 8-10.
+
+### Närvarande
+Alla gruppers produktansvarig utom Web.
+Dokumenterat av Oskar (c12oor), som vikarierar för Desktops ansvarige.
+
+### Möte
+* Kolla på deras skript för konvertering, och fråga vilken sida det ska köras på och så vidare.
+* Klargöra olika processbitar (release, liftover...). Se över vad som inte fungerar som det borde.
+* Fråga och förklara skript. Hur vill de kunna köra till exempel extract. Hur vill de att gui't ska fråga om indata.
+* Någon sorts plan för att ordna och planera user stories vid möte. Köra klient
+live och visa allt eftersom inom klienten vad de vill göra, och vad som ska hända.
+* Pusha för konkreta sprintmål, fråga efter DoD's för delmål (kanske testfall
+som ska fungera och liknande. Dela upp de stora user stories tillsammans med dem 
+under mötet.
+* Fråga hur buggar/ickeproduktionsbitar planeras.
+* Saker ur backloggens implemented som inte var klara: (se https://trello.com/b/CCPSsq6l/backlog-check Trello Backlog by AB) 
+ * File traceability
+ * Chain file
+ * Processing
+ * ( inte uppsatta vackup osv. )
+ * Migrationsdokumentation (CentOS)
+ * Add release/reference
+ * Batch upload.
+
+* Kostnad/värde för userstories i backlog:
+ * Svårt att avgöra, gissningar troligtvis lika bra.
+ * Måste göras tillsammans med beställarna.
+
+* Frågor och funderingar att be om utvecklande av
+Allt eftersom olika mängder av stories väljs. Pusha för detaljer, samt uppdelning av de i nuläget omfattande beskrivningarna så att de blir sprintvänliga.
+
+### Beslut
+Desktop-grupp tar med sig laptop för interaktiv diskution av stories.
+
