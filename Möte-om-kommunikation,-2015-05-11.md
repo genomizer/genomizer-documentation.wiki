@@ -2,8 +2,7 @@
 
 ## Protokoll 
  
-### Många grupper är inte tillgängliga efter kl 12 ­ Vilka tider skall grupperna vara 
-### tillgängliga på skolan? 
+### Många grupper är inte tillgängliga efter kl 12 ­ Vilka tider skall grupperna vara tillgängliga på skolan? 
 Olika förslag, bl.a. 9­15, 9­17, att man ska vara nåbar på telefon 
 Beslut: Minst en person närvarande 9­15 
  
