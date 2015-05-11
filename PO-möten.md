@@ -16,7 +16,41 @@ Time: 2015-05-08 13.15-14.20
 * Mikhail Glushenkov (Processing)
 
 ### Completed user stories
+![User stories](http://www8.cs.umu.se/~dv13mln/genomizer/stories-20150508.jpg)
+![Annotations](http://www8.cs.umu.se/~dv13mln/genomizer/stories-20150508-fotnot.jpg)
 
+### New work flow
+Hej!
+
+Efter leverans idag kom det fram att Molbiol ville ha ett annat workflow vid process än vad som för närvarande körs.
+
+Att använda bowtie och skapa sorterade samfiler fungerade idag på leverans vilket gjorde forskarna nöjda.
+
+Bowtie som finns för närvarande skall vara kvar men sen skall ett externt program picard köras för att ta bort alla dubletter som existerar. Sen körs sortsam. Efter det skall en check efter crossrelationer göras mha pyicos. Detta finns mer utförligt beskrivet i bifogad fil.
+
+Smooth, Step och Ratiocalculation som finns idag skall också finnas kvar men skall kunnas köras separat på de .wig-filer som skapats av rutinen.
+
+För att klargöra också så krävs det bara en .fastq-fil för att köra bowtie. Det är enbart ratiocalculation som kräver två filer att jämföra.
+
+Slutligen är det bara .wig-filerna som skall sparas i databasen och rawfilern (.fastq) skall kunnas hämtas från SRA eller matas in av användaren själv från något eget arkiv. Däremot skall användaren om denne vill kunna kryssa i att .sam-filerna som skapas på vägen skall sparas.
+
+Gissar på att detta kommer bli mycket klarare efter mötet på måndag.
+
+/Pascal
+
+### To implement during sprint 3
+The following things either are present in the backlog or have come up during deliveries:
+* File conversion (SGR to WIG).
+* Only save profile files on server.
+* Change annotations and meta data.
+* File traceability.
+* Display file size in clients.
+
+### Definition of done
+We have to discuss with the clients if they want to focus on stability or features and take that into account when we redefine Done.
+
+### Next PO meeting
+The next meeting will be held Monday 11th may 10.15 in MC343.
 
 # 2015-04-27
 ### Completed user-stories
