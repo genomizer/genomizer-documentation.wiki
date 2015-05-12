@@ -10,9 +10,9 @@
 * Skapa experiment med >1 filer
 * Sökning (alla annotations)
 * Partiell sökning (alla annotations)
-* Process till SAM (skräpa ner bowtie flags, genome reference, stepsizes etc., progressbar fungerar)
-* Process till GFF
-* Process till SGR
+* Process till SAM (skräpa ner fält, progressbar fungerar)
+* Process till GFF (skräpa ner fält, progressbar fungerar)
+* Process till SGR (skräpa ner fält, progressbar fungerar)
 * Process >1 filer samtidigt.
 * Download 1 fil.
 * Lägg till 1 fil till experiment
