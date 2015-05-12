@@ -39,11 +39,11 @@ None.\
 
 -   Field name changes:
 
-    -   ’’fileId’’ $\rightarrow$ ’’id’’
+    -   ’’fileId’’ --> ’’id’’
 
-    -   ’’ExperimentID’’ $\rightarrow$ ’’expId’’
+    -   ’’ExperimentID’’ --> ’’expId’’
 
-    -   ’’fileName’’ $\rightarrow$ ’’filename’’
+    -   ’’fileName’’ --> ’’filename’’
 
 -   Removed fields:
 
@@ -115,11 +115,11 @@ None.\
 
 -   Field name changes:
 
-    -   ’’fileId’’ $\rightarrow$ ’’id’’
+    -   ’’fileId’’ --> ’’id’’
 
-    -   ’’ExperimentID’’ $\rightarrow$ ’’expId’’
+    -   ’’ExperimentID’’ --> ’’expId’’
 
-    -   ’’fileName’’ $\rightarrow$ ’’filename’’
+    -   ’’fileName’’ --> ’’filename’’
 
 -   Removed fields:
 
@@ -152,7 +152,7 @@ Response code 404 added if file dosn’t exist.\
 
 -   Fields renamed:
 
-    -   ’’fileName’’ $\rightarrow$ ’’filename’’
+    -   ’’fileName’’ --> ’’filename’’
 
 -   New fields:
 
