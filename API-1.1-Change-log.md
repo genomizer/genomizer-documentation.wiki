@@ -11,6 +11,7 @@ LOGIN
 **Request Change:**
 
 None.
+
 **Response Change:**
 
 Added field: ’’role’’
