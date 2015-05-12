@@ -8,10 +8,10 @@ LOGIN
 
 ### POST /login
 
-**Request Change:**\
-None.\
-**Response Change:**\
-Added field: ’’role’’\
+**Request Change:**
+None.
+**Response Change:**
+Added field: ’’role’’
 
 ### GET /token
 
@@ -26,16 +26,16 @@ EXPERIMENT
 
 ### POST /experiment
 
-**Request Change:**\
-None.\
-**Response Change:**\
-Response code changed to 200 (from 201)\
+**Request Change:**
+None.
+**Response Change:**
+Response code changed to 200 (from 201)
 
-### GET /experiment/\<experimentID\>
+### GET /experiment/<experimentID>
 
-**Request Change:**\
-None.\
-**Response Change:**\
+**Request Change:**
+None.
+**Response Change:**
 
 -   Field name changes:
 
@@ -59,29 +59,29 @@ None.\
 
     -   ’’date’’ added
 
-### PUT /experiment/\<experimentID\>
+### PUT /experiment/<experimentID>
 
-**Request Change:**\
-None.\
-**Response Change:**\
-Response code changed to 200 (from 201)\
-Response code 404 added if experiment dosn’t exist.\
+**Request Change:**
+None.
+**Response Change:**
+Response code changed to 200 (from 201)
+Response code 404 added if experiment dosn’t exist.
 
-### DELETE /experiment/\<experimentID\>
+### DELETE /experiment/<experimentID>
 
-**Request Change:**\
-None.\
-**Response Change:**\
-Respons code 404 added if experiment dosn’t exist.\
+**Request Change:**
+None.
+**Response Change:**
+Respons code 404 added if experiment dosn’t exist.
 
 SEARCH
 ------
 
 ### GET /search/?annotation=...
 
-**Request Change:**\
-None.\
-**Response Change:**\
+**Request Change:**
+None.
+**Response Change:**
 
 -   New fields:
 
@@ -94,7 +94,7 @@ FILE
 
 ### POST /file
 
-**Request Change:**\
+**Request Change:**
 
 -   Removed fields:
 
@@ -104,14 +104,14 @@ FILE
 
     -   ’’checkSumMD5’’ added
 
-**Response Change:**\
-\
+**Response Change:**
 
-### GET /file/\<fileid\>
 
-**Request Change:**\
-None.\
-**Response Change:**\
+### GET /file/<fileid>
+
+**Request Change:**
+None.
+**Response Change:**
 
 -   Field name changes:
 
@@ -137,18 +137,18 @@ None.\
 
     -   ’’checkSumMD5’’ added
 
-Response code 404 added if file dosn’t exist.\
+Response code 404 added if file dosn’t exist.
 
-### DELETE /file/\<fileid\>
+### DELETE /file/<fileid>
 
-**Request Change:**\
-None.\
-**Response Change:**\
-Response code 404 added if file dosn’t exist.\
+**Request Change:**
+None.
+**Response Change:**
+Response code 404 added if file dosn’t exist.
 
-### PUT /file/\<fileid\>
+### PUT /file/<fileid>
 
-**Request Change:**\
+**Request Change:**
 
 -   Fields renamed:
 
@@ -158,15 +158,15 @@ Response code 404 added if file dosn’t exist.\
 
     -   ’’checkSumMD5’’ added
 
-Response code 200 from 201\
-Response code 404 added if file dosn’t exist.\
+Response code 200 from 201
+Response code 404 added if file dosn’t exist.
 
 NEW GROUP: FILE CONVERSION
 --------------------------
 
 ### PUT /convertfile
 
-NEW COMMAND! Authorization: token. **Request:**\
+NEW COMMAND! Authorization: token. **Request:**
 
 -   Fields:
 
@@ -174,7 +174,7 @@ NEW COMMAND! Authorization: token. **Request:**\
 
     -   ’’toformat’’
 
-**Response:**\
+**Response:**
 
 -   Fields:
 
@@ -213,11 +213,11 @@ Altered to only one command. Moved commands:
 
 -   POST /user
 
--   DELETE /user/\<username\>
+-   DELETE /user/<username>
 
 ### PUT /user
 
-Authorization: token. **Request:**\
+Authorization: token. **Request:**
 
 -   Fields:
 
@@ -229,7 +229,7 @@ Authorization: token. **Request:**\
 
     -   ’’email’’
 
-**Response:**\
+**Response:**
 
 -   Response code: 200 OK
 
@@ -238,7 +238,7 @@ NEW GROUP Admin
 
 ### POST /admin/user
 
-Authorization: token. **Request:**\
+Authorization: token. **Request:**
 
 -   Fields:
 
@@ -252,13 +252,13 @@ Authorization: token. **Request:**\
 
     -   ’’email’’
 
-**Response:**\
+**Response:**
 
 -   Response code: 200 OK
 
 ### PUT /admin/user
 
-Authorization: token. **Request:**\
+Authorization: token. **Request:**
 
 -   Fields:
 
@@ -272,87 +272,87 @@ Authorization: token. **Request:**\
 
     -   ’’email’’
 
-**Response:**\
+**Response:**
 
 -   Response code: 200 OK
 
-### DELETE /admin/user/\<user\>
+### DELETE /admin/user/<user>
 
-Authorization: token. **Request:**\
--\
-**Response:**\
-Response code: 200 OK\
-Response code: 404 Not found (if user dosn’t exist).\
+Authorization: token. **Request:**
+-
+**Response:**
+Response code: 200 OK
+Response code: 404 Not found (if user dosn’t exist).
 
 PROCESS
 -------
 
 ### GET /process
 
-**Request:**\
--\
-**Response:**\
--\
+**Request:**
+-
+**Response:**
+-
 
 ### PUT /process/rawtoprofile
 
-Changed example to not crash in Google Chrome. **Request:**\
--\
-**Response:**\
--\
+Changed example to not crash in Google Chrome. **Request:**
+-
+**Response:**
+-
 
 Annotation
 ----------
 
 ### GET /annotation
 
-**Request:**\
--\
-**Response:**\
--\
+**Request:**
+-
+**Response:**
+-
 
 ### POST /annotation/field
 
-**Request:**\
--\
-**Response:**\
+**Request:**
+-
+**Response:**
 Response code 200 from 201.
 
 ### PUT /annotation/field
 
-**Request:**\
--\
-**Response:**\
+**Request:**
+-
+**Response:**
 Added response code 404 if field dosn’t exist.
 
-### DELETE /annotation/field/\<field-name\>
+### DELETE /annotation/field/<field-name>
 
-**Request:**\
--\
-**Response:**\
--\
+**Request:**
+-
+**Response:**
+-
 
 ### POST /annotation/value
 
-**Request:**\
--\
-**Response:**\
+**Request:**
+-
+**Response:**
 Response code 200 from 201.
 
 ### PUT /annotation/value
 
-**Request:**\
--\
-**Response:**\
-Response code 200 from 201.\
-Added 404 if value dosn’t exist.\
+**Request:**
+-
+**Response:**
+Response code 200 from 201.
+Added 404 if value dosn’t exist.
 
-### DELETE /annotation/value/\<field\>/\<value\>
+### DELETE /annotation/value/<field>/<value>
 
-**Request:**\
--\
-**Response:**\
--\
+**Request:**
+-
+**Response:**
+-
 
 Admin Tools
 -----------
@@ -364,30 +364,30 @@ Genome release handling
 
 ### GET /genomeRelease
 
-**Request:**\
--\
-**Response:**\
--\
+**Request:**
+-
+**Response:**
+-
 
 ### POST /genomeRelease
 
-**Request:**\
--\
-**Response:**\
+**Request:**
+-
+**Response:**
 Response code 200 from 201.
 
-### GET /genomeRelease/\<species\>
+### GET /genomeRelease/<species>
 
-**Request:**\
--\
-**Response:**\
+**Request:**
+-
+**Response:**
 Response code 404 added.
 
-### DELETE /genomeRelease/\<species\>/\<genomeversion\>
+### DELETE /genomeRelease/<species>/<genomeversion>
 
-**Request:**\
--\
-**Response:**\
+**Request:**
+-
+**Response:**
 Response code 404 added.
 
 GEO
@@ -400,25 +400,25 @@ NEW GROUP File Upload
 
 ### GET /upload
 
-Authorization: token. **Request:**\
--\
-**Response:**\
-Response code: 200 OK\
-Content-Type: (text/html)\
+Authorization: token. **Request:**
+-
+**Response:**
+Response code: 200 OK
+Content-Type: (text/html)
 
 ### POST /upload
 
-Authorization: token. **Request:**\
--\
-**Response:**\
-Response code: 200 OK\
+Authorization: token. **Request:**
+-
+**Response:**
+Response code: 200 OK
 
 NEW GROUP File Download
 -----------------------
 
 ### POST /download
 
-Authorization: token. **Request:**\
--\
-**Response:**\
-Response code: 200 OK\
+Authorization: token. **Request:**
+-
+**Response:**
+Response code: 200 OK
