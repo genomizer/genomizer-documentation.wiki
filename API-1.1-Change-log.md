@@ -9,8 +9,10 @@ LOGIN
 ### POST /login
 
 **Request Change:**
+
 None.
 **Response Change:**
+
 Added field: ’’role’’
 
 ### GET /token
