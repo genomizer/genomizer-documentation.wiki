@@ -40,7 +40,7 @@ and you will be logged in using ssh to the virtual machine.
 Systems overview of production
 ==============================
 
-The production server runs currently on `130.239.192.110`. The production server is construct of several virtual machines, configured by vagrant[1].
+The production server runs currently on `130.239.192.110`. The production server is constructed of several virtual machines, configured by vagrant[1].
 
 ![Illustration of system setup](Vagrant-illustration.png "Illustration of system setup")
 
