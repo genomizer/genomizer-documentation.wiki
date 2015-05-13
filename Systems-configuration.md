@@ -25,7 +25,7 @@ Modifying the configuration
 
 To make vagrant set up a specific branch, modify the corresponding script, such as `scripts/provision/install_genomizer_server.sh` to checkout `yourBranch` instead of `develop`.
 
-If your feature requires changes to the settings.cfg, it is located at `scripts/provision/config/settings.cfg`, and is installed along with a fresh instance of the virtual machine.
+If your feature requires changes to the settings.cfg it is located at `scripts/provision/config/settings.cfg` and is installed along with a fresh instance of the virtual machine.
 
 Entering the vagrant virtual machine
 ------------------------------------
