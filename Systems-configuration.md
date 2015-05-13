@@ -339,6 +339,16 @@ You may wish to edit where this reroutes to as needed.
 
 The `build.pp` file details how the postgresql database is constructed, along with which sql files are automatically run on the server. It is not recommended to change how this file functions, except to change the password and modify which sql files are run.
 
+#### Creating the `tmp` and `data` folders
+
+When constructing an environment, the machine requires a place to store temporary files, and a place to store large data files. These are by default placed in `/Data/<environment>-tmp` and `/Data/<environment>-data`. To create these folders, and give them the correct permissions, you should run the following commands. The `<your-user>` should be replaced with the user that runs the virtual machines, and `<environment>` with the name of your environment.
+
+    [user@your-environment]$ sudo mkdir /Data/<environment>-tmp
+    [user@your-environment]$ sudo mkdir /Data/<environment>-data
+    [user@your-environment]$ sudo chown -R <your-user> /data/<environment>-tmp
+    [user@your-environment]$ sudo chmod -R 1777 /data/<environment>-tmp
+    [user@your-environment]$ sudo chmod -R 777 /data/<environment>-data
+
 ### Running the new environment
 
 Once you have created an environment, you need to allow vagrant to construct the associated virtual machine. This is done by running `vagrant up` in the directory associated with your environment.
@@ -360,13 +370,49 @@ which attaches to the screen created by `startup.sh`.
 Modifying an existing environment
 ---------------------------------
 
+While it is very useful to build an environment from scratch, you do not always want to do everything from scratch. You want to *modify* and existing environment. Modifying an environment is fairly straight forward, you simply edit the configuration files, as shown in *Creating a new environment*. Once you have modified the files according to your preferences, you run
+
+    [user@your-environment]$ vagrant destroy && vagrant up
+
+if you wish to *completely* rebuild the machine. If you simply want the machine to reload the `Vagrantfile` settings, you can run
+
+    [user@your-environment]$ vagrant reload
+
+#### Checkout new branches
+
+If you decide that you wish to run another branch in the environment, and do not wish to rebuild the environment, you can simply ssh into the vagrant machine and checkout using git as you normally would, compiling and running as you would normally.
+
+    [user@your-environment]$ vagrant ssh
+    [vagrant@localhost]$ cd genomizer-server
+    [vagrant@localhost]$ git stash
+    [vagrant@localhost]$ git checkout <branch>
+    [vagrant@localhost]$ git stash pop
+    [vagrant@localhost]$ ant clean build jar
+    [vagrant@localhost]$ java -jar server.jar
+
+In this context, the `stash` ensures that our modified `settings.cfg` is preserved. If for some reason `settings.cfg` is overwritten, you can get a fresh copy from `/vagrant/scripts/provision/config/settings.cfg` inside the virtual machine.
+
 Rebuilding an environment
 -------------------------
+
+Rebuilding an environment is dead simple, simply run
+
+    [user@your-environment]$ vagrant destroy && vagrant up
 
 Deleting an environment
 -----------------------
 
 **NOTE: The changes explained in this chapter are irreversible!**
+
+To delete an environment it is not sufficient to simply remove the folder containing the environment. The virtual machine must also be deleted. The following steps removes an environment cleanly.
+
+1.  Enter the environment folder.
+2.  Destroy the virtual machine with `vagrant destroy`.
+3.  Remove the `.vagrant` folder.
+4.  Remove the environment folder.
+5.  Remove the environments `tmp` and `data` folders.
+
+The `tmp` and `data` folders are by default located under `/Data/<environment>-tmp` and `/Data/<environment>-data`.
 
 Configuring the host system
 ---------------------------
