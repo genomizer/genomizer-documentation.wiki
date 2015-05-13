@@ -40,7 +40,7 @@ and you will be logged in using ssh to the virtual machine.
 Systems overview of production
 ==============================
 
-The production server runs currently on `130.239.192.110`. The production server is constructed of several virtual machines, configured by vagrant[1].
+The production server runs currently on `130.239.192.110`. The production server is construct of several virtual machines, configured by vagrant[1].
 
 ![Illustration of system setup](Vagrant-illustration.png "Illustration of system setup")
 
@@ -67,7 +67,7 @@ If there is only one session running, you can attach to it using simply the comm
 
     $ screen -r
 
-while if there are several running `screens` running, you must specify which session to attach to. The following is an example of this. It starts two sessions, `first` and `second` in a detached state. The `-dmS` flag means they are started in a detached state. We then list the sessions and see that several are running, as expected.
+to attach. If there are several running `screens`, you must specify which session to attach to. The following is an example of this. It starts two sessions, `first` and `second` in a detached state. The `-dmS` flag means they are started in a detached state. We then list the sessions and see that several are running, as expected.
 
     [vagrant@localhost ~]$ screen -dmS "first"
     [vagrant@localhost ~]$ screen -dmS "second"
@@ -234,7 +234,7 @@ Before setting up a new environment, you should consider the memory and CPU foot
 
 ### Checking out the correct files
 
-When building a new environment, you may wish to configure which versions of the server software and web client software. By default, the scripts are configured to fetch the `master` branch of the `genomizer-server` and the `master` branch of the `genomizer-web` application. These settings are modified by editing the `scripts/provision/install_genomizer_server.sh` and `scripts/provision/install_genomizer_webclient.sh` respectively.
+When building a new environment, you may wish to configure which versions of the server software and web client software the script installs. By default, the scripts are configured to fetch the `master` branch of the `genomizer-server` and the `master` branch of the `genomizer-web` application. These settings are modified by editing the `scripts/provision/install_genomizer_server.sh` and `scripts/provision/install_genomizer_webclient.sh` respectively.
 
 In order to change the version of the `genomizer-server`, edit the `scripts/provision/install_genomizer_server.sh` script. Locate the line(s)
 
@@ -268,7 +268,7 @@ git checkout <desired branch>
 
 ### Setting up the files
 
-When setting up the new environment, you may (or may not) want to run it with the same settings as the production environment. In this section all relevant settings are explained and the motivated.
+When setting up the new environment, you may (or may not) want to run it with the same settings as the production environment. In this section all relevant settings are explained and motivated.
 
 #### Editing the Vagrantfile
 
@@ -284,7 +284,7 @@ config.vm.network "forwarded_port", guest: 443, host:4443
 
 The `host` field defines which port the virtual machine binds on in the host machine, while the `guest` defines the port the virtual machine it binds on internally.
 
-To define which **local IP** the virtual machine runs on, you modify the line below to suit your needs. Note that the IP must be unique, and it is recommended to stay inside the `192.168.33/8` subnet.
+To define which **local IP** the virtual machine runs on, you modify the line below to suit your needs. Note that the IP must be unique, and it is recommended to stay inside the `192.168.33.x` subnet.
 
 ``` ruby
 config.vm.network "private_network", ip: "192.168.33.10"
@@ -321,7 +321,7 @@ The `settings.cfg` file contains the settings that are installed to the genomize
 
 If you however do want to edit some settings, note that the database settings must correspond to the ones configured in `build.pp`, else the server will fail to connect to the database.
 
-The settings available in the server settings are straightforward, and are commentated such that no further explanation is required.
+The settings available in the server settings are straightforward, and are commented such that no further explanation is required.
 
 #### Editing the httpd.conf
 
@@ -337,7 +337,7 @@ You may wish to edit where this reroutes to as needed.
 
 #### Modifying the build.pp
 
-The `build.pp` file details how the postgresql database is constructed, along with which sql files are automatically run on the server. It is not recommended to change how this file functions, except to change the password and modify which sql files are run.
+The `build.pp` file details how the postgresql database is constructed, along with which sql files are automatically run on the server. It is not recommended to change how this file functions except to change the password and modify which sql files are run.
 
 #### Creating the `tmp` and `data` folders
 
@@ -370,7 +370,7 @@ which attaches to the screen created by `startup.sh`.
 Modifying an existing environment
 ---------------------------------
 
-While it is very useful to build an environment from scratch, you do not always want to do everything from scratch. You want to *modify* and existing environment. Modifying an environment is fairly straight forward, you simply edit the configuration files, as shown in *Creating a new environment*. Once you have modified the files according to your preferences, you run
+While it is very useful to build an environment from scratch, you do not always want to do everything from scratch. You want to *modify* an existing environment. Modifying an environment is fairly straight forward, you simply edit the configuration files, as shown in *Creating a new environment*. Once you have modified the files according to your preferences, you run
 
     [user@your-environment]$ vagrant destroy && vagrant up
 
@@ -417,7 +417,7 @@ The `tmp` and `data` folders are by default located under `/Data/<environment>-t
 Configuring the host system
 ---------------------------
 
-Please note, all of these things can be achieved by running the script `scripts/environment/setup_host_environment.sh`, provided a CentOS host system. **Never run this script without reading it through. Seriously.** Even if you work manually, reading this script is useful to get examples of the commands which achieve
+Please note, all of these things can be achieved by running the script `scripts/environment/setup_host_environment.sh`, provided a CentOS host system. **Never run this script without reading it through. Seriously.** Even if you want to configure manually, reading this script is useful to get examples of the commands that are relevant.
 
 ### External folders and their permissions.
 
@@ -427,7 +427,9 @@ The host machine is required to make available storage space for the virtual mac
 
 The firewall needs to allow *at least* the ports `80`, `443` and `7000`. There is a script which configures these settings under `scripts/environment/iptables_config.sh`. The only advanced setting here is a workaround to patch reserved ports into the virtual machines without requiring root permissions.
 
-The firewall is instructed to reroute traffic to port `80` to the port `8080`, and traffic to the port `443` to the port `4443`, which then the virtual machine can bind on.
+The firewall is instructed to reroute traffic to port `80` to the port `8080` and traffic to the port `443` to the port `4443` which then the virtual machine can bind on.
+
+![Illustration of rerouting](routing1.png "Illustration of rerouting")
 
 Specifics on how to run these commands are illustrated in `iptables_config.sh`.
 
@@ -471,7 +473,8 @@ usermod -a -G vboxusers $VAGRANT_USER # Add VB user
 To install vagrant, you can run the following commands.
 
 ``` bash
-wget https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.rpm
+wget https://dl.bintray.com/mitchellh/vagrant/\
+    vagrant_1.7.2_x86_64.rpm
 rpm -ivh vagrant_1.7.2_x86_64.rpm
 rm -rf vagrant_1.7.2_x86_64.rpm
 ```
@@ -479,3 +482,4 @@ rm -rf vagrant_1.7.2_x86_64.rpm
 [1] Vagrant is a virtual machine configuration manager. The manual is available at https://docs.vagrantup.com/v2/
 
 [2] Insert link here.
+
