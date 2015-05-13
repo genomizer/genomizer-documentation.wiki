@@ -417,17 +417,64 @@ The `tmp` and `data` folders are by default located under `/Data/<environment>-t
 Configuring the host system
 ---------------------------
 
-Please note, all of these things can be achieved by running the script `scripts/environment/global_setup.sh`, provided a CentOS host system.
+Please note, all of these things can be achieved by running the script `scripts/environment/setup_host_environment.sh`, provided a CentOS host system. **Never run this script without reading it through. Seriously.** Even if you work manually, reading this script is useful to get examples of the commands which achieve
 
-### External folders
+### External folders and their permissions.
 
-#### Folder permissions
+The host machine is required to make available storage space for the virtual machines. By default this is assumed to be `/Data`. In this folder, you should place `tmp` and `data` folders -- one for each environment -- with the permissions 1777 for `tmp`. The `data` folder should have the permissions 777. The `tmp` folder must be owned by the vagrant user.
+
+### Configuring the firewall
+
+The firewall needs to allow *at least* the ports `80`, `443` and `7000`. There is a script which configures these settings under `scripts/environment/iptables_config.sh`. The only advanced setting here is a workaround to patch reserved ports into the virtual machines without requiring root permissions.
+
+The firewall is instructed to reroute traffic to port `80` to the port `8080`, and traffic to the port `443` to the port `4443`, which then the virtual machine can bind on.
+
+Specifics on how to run these commands are illustrated in `iptables_config.sh`.
 
 ### Prerequisite software
 
+The setup requires `vagrant` and `virtualbox` to be installed.
+
 #### Virtualbox
 
+To install virtualbox, you can run the following commands. Replace `$VAGRANT_USER` with the vagrant user.
+
+``` bash
+# Get the EPEL repo
+rpm -Uvh https://download.fedoraproject.org/pub/epel/7/x86_64/e/\
+    epel-release-7-5.noarch.rpm
+
+# Install kernel headers and devel tools
+yum -y install kernel-devel kernel-headers dkms
+yum groupinstall "Development Tools"
+yum update
+
+# Install oracle public key
+wget http://download.virtualbox.org/virtualbox/debian/\
+    oracle_vbox.asc
+rpm --import oracle_vbox.asc
+rm -rf oracle_vbox.asc
+
+# Add the virtualbox repo
+wget http://download.virtualbox.org/virtualbox/rpm/el/\
+    virtualbox.repo -O /etc/yum.repos.d/virtualbox.repo
+yum update # Update repo info for safety
+
+# Time to actually install virtualbox
+yum -y install VirtualBox-4.3
+service vboxdrv setup # Setup vbox driver
+usermod -a -G vboxusers $VAGRANT_USER # Add VB user
+```
+
 #### Vagrant
+
+To install vagrant, you can run the following commands.
+
+``` bash
+wget https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.rpm
+rpm -ivh vagrant_1.7.2_x86_64.rpm
+rm -rf vagrant_1.7.2_x86_64.rpm
+```
 
 [1] Vagrant is a virtual machine configuration manager. The manual is available at https://docs.vagrantup.com/v2/
 
