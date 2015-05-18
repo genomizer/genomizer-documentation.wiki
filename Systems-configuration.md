@@ -10,7 +10,7 @@ Vagrant is configured by a `Vagrant` file, which defines how the virtual machine
 
 To start a vagrant instance, run `vagrant up`. The vagrant instance will now either (a) or (b):
 
-1.  Create a new virtualmachine with correct configuration
+1.  Create a new virtual machine with correct configuration
 2.  Start an already built virtual machine
 
 If the instance is stale or needs to be rebuilt, it can be achieved with
