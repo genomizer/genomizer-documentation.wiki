@@ -46,6 +46,11 @@ The [`genomizer-server`](https://github.com/genomizer/genomizer-server/) repo in
 
 The one failing test in the picture is due to [issue 302](https://github.com/genomizer/genomizer-server/issues/302).
 
-## Adding new tests
+# Adding new tests
 
-TODO
+TODO.
+
+# See also
+
+* [Genomizer REST API documentation on Apiary.](http://docs.genomizerexperimental.apiary.io/)
+* [Test examples from the Postman documentation](https://www.getpostman.com/docs/jetpacks_examples).
