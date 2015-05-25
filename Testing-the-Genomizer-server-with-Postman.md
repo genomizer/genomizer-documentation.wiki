@@ -44,11 +44,45 @@ The [`genomizer-server`](https://github.com/genomizer/genomizer-server/) repo in
 
 ![Run Collection](http://i.imgur.com/3wRVlub.png)
 
-The one failing test in the picture is due to [issue 302](https://github.com/genomizer/genomizer-server/issues/302).
+The one failing test in the screenshot is due to [issue 302](https://github.com/genomizer/genomizer-server/issues/302).
 
 # Adding new tests
 
-TODO.
+Adding new test cases is fairly easy. Let's add a test for the annotations API.
+
+If you are currently editing a request, save it and click on "Reset". Enter `{{EnvVarServer}}/annotation` in the address field, click on "Headers" and add a new header `Authorization` with the value `{{EnvVarToken}}`. That's all! Now click on "Send". The result should look approximately like the following:
+
+![GET Request](http://i.imgur.com/0sqzuMG.png)
+
+Now let's add some JavaScript tests for this request. Click on the "Tests" button and paste in the following snippet:
+
+```
+var data = JSON.parse(responseBody)
+
+var developmentStage = {"name":"Development_Stage","values":["freetext"],"forced":false}
+var tissue = {"name":"Tissue","values":["freetext"],"forced":true}
+var species = {"name":"Species","values":["","Human","Fly","Rat"],"forced":true}
+var sex = {"name":"Sex","values":["","Female","Male","Unknown","Does_not_matter"],"forced":false}
+
+tests["Contains development stage"] = $.inArray(developmentStage, data)
+tests["Contains tissue"] = $.inArray(developmentStage, data)
+tests["Contains species"] = $.inArray(developmentStage, data)
+tests["Contains sex"] = $.inArray(developmentStage, data)
+```
+
+This code parses the response JSON and checks that certain objects are present in the response. The [`$.inArray`](https://api.jquery.com/jQuery.inArray/) function comes from JQuery; the full list of JS libraries that can be used from inside Postman is available [here](https://www.getpostman.com/docs/jetpacks_sandbox).
+
+Now, if you click on "Send" you will see the following response:
+
+![Test Response](http://i.imgur.com/bkjhwNd.png)
+
+Great success!
+
+![Great success](http://i.imgur.com/Z12nri5.jpg)
+
+To save the collection, click on "Share Collection -> Download as File" and update the `Genomizer.json.postman_collection` file in the repo.
+
+Check out the [Postman documentation](https://www.getpostman.com/docs/jetpacks_writing_tests) if you have any remaining questions. You can also look at existing test cases for inspiration.
 
 # See also
 
