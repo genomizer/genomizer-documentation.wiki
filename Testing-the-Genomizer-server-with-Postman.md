@@ -1,8 +1,6 @@
-# Testing the Genomizer server with Postman
-
 The [`genomizer-server`](https://github.com/genomizer/genomizer-server/) repo includes a [functional test suite](https://github.com/genomizer/genomizer-server/tree/master/postman-test) for the Genomizer REST API implemented using [Postman](https://www.getpostman.com/), which is a Chrome extension for debugging/testing REST applications. This document describes how to install the Postman extension, run the existing test suite and add new tests.
 
-## Installing Postman
+# Installing Postman
 
 *  Open the Chrome browser (called `chromium` on Linux).
 *  Go to https://www.getpostman.com/
@@ -22,7 +20,7 @@ The [`genomizer-server`](https://github.com/genomizer/genomizer-server/) repo in
 
 *  You're now all set and ready to go.
 
-## Running tests
+# Running the existing test suite
 
 *  Ensure that the Genomizer server is running. For the purposes of this tutorial, we'll assume that the Genomizer server is running on `http://localhost:7000`.
 
@@ -48,6 +46,6 @@ The [`genomizer-server`](https://github.com/genomizer/genomizer-server/) repo in
 
 The one failing test in the picture is due to [issue 302](https://github.com/genomizer/genomizer-server/issues/302).
 
-## Adding new tests for the Genomizer REST API
+## Adding new tests
 
 TODO
