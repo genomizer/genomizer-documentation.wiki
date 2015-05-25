@@ -76,11 +76,13 @@ Now, if you click on "Send" you will see the following response:
 
 ![Test Response](http://i.imgur.com/bkjhwNd.png)
 
-Great success!
+Click on "Add to collection" to add the test case to the Genomizer collection:
 
-![Great success](http://i.imgur.com/Z12nri5.jpg)
+![Add to collection](http://i.imgur.com/r950VZ4.png)
 
 To save the collection, click on "Share Collection -> Download as File" and update the `Genomizer.json.postman_collection` file in the repo.
+
+![Great success!](http://i.imgur.com/Z12nri5.jpg)
 
 Check out the [Postman documentation](https://www.getpostman.com/docs/jetpacks_writing_tests) if you have any remaining questions. You can also look at existing test cases for inspiration.
 
