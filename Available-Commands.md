@@ -111,21 +111,11 @@ Structures
 
 #### User Story
 
-`\addScaledImage\{\#1\}\{\#2\}`
+`\userstory\{\#1\}\{\#2\}`
 
-**Argument 1**
+**Argument 1** Story name
 
-Argument 2.
-
-#### Method listing
-
-`\begin\{methods\}` and `\end\{methods\}`.
-
-Use `\addMethod\{#1\}\{#2\}.
-
-**Argument 1:** Method name.
-
-**Argument 2:** Method description.
+**Argument 2.** Story description
 
 #### Example boxes
 
