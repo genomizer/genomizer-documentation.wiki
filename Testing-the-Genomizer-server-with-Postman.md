@@ -1,4 +1,4 @@
-The [`genomizer-server`](https://github.com/genomizer/genomizer-server/) repo includes a [functional test suite](https://github.com/genomizer/genomizer-server/tree/master/postman-test) for the Genomizer REST API implemented using [Postman](https://www.getpostman.com/), which is a Chrome extension for debugging/testing REST applications. This document describes how to install the Postman extension, run the existing test suite and add new tests.
+The [`genomizer-server`](https://github.com/genomizer/genomizer-server/) repo includes a [functional](http://en.wikipedia.org/wiki/Functional_testing) [test suite](https://github.com/genomizer/genomizer-server/tree/master/postman-test) for the Genomizer REST API implemented using [Postman](https://www.getpostman.com/), which is a Chrome extension for debugging/testing REST applications. This document describes how to install the Postman extension, run the existing test suite and add new tests.
 
 # Installing Postman
 
