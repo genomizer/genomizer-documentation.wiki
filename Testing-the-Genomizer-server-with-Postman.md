@@ -80,7 +80,7 @@ Click on "Add to collection" to add the test case to the Genomizer collection:
 
 ![Add to collection](http://i.imgur.com/r950VZ4.png)
 
-To save the collection, click on "Share Collection -> Download as File" and update the `Genomizer.json.postman_collection` file in the repo.
+To save the collection, click on "Share Collection -> Download as File" and update the [`postman-test/Genomizer.json.postman_collection`](https://github.com/genomizer/genomizer-server/blob/develop/postman-test/Genomizer.json.postman_collection) file in the repo.
 
 ![Great success!](http://i.imgur.com/Z12nri5.jpg)
 
