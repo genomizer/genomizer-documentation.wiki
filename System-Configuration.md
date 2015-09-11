@@ -1,7 +1,7 @@
 A brief introduction to vagrant
 ===============================
 
-Notice: Please consider talking to me before modifying the vagrant instaces.
+**Notice**: this describes the old `vagrant`-based setup. We have now moved to `docker`.
 
 Basic usage
 -----------
