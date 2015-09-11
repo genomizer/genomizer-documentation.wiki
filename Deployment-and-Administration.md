@@ -1,6 +1,6 @@
 # Deployment and Administration
 
-TODO
+This article explains how to deploy, configure and administer the Genomizer server in production. Target audience are the system administrators. 
 
 ## Deployment
 
@@ -10,7 +10,7 @@ TODO
 
 TODO
 
-### Configure firewall
+### Configure the firewall
 
 TODO
 
