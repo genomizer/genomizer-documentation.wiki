@@ -1,9 +1,9 @@
 # Building Documentation
 
-The documentation repository contains a `Makefile` that may be used to generate 
+The documentation repository contains a `Makefile` that can be used to generate 
 separate parts of the entire technical documentation.
 
-The commands that exist are: 
+The targets that exist are: 
 
 + `main.pdf`: Generates the entire technical documentation.
 + `user-manual`: Generates the user-manual chapters.
