@@ -41,3 +41,15 @@ The targets that exist are:
 - Test with the `make <command>`
 - Do a `add`, `commit` and `push`.
 - Finished.
+
+## Prerequisites
+
+You will need to install a bunch of prerequisites to build the documentation. For example, on modern versions of Ubuntu you will need at least the following packages:       
+
+* `texlive`
+* `texlive-latex-recommended`
+* `texlive-latex-extra`
+* `texlive-fonts-recommended`
+* `latex-xcolor`
+* `pgf`
+* `lmodern`
